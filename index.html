@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Quantum Lab — Quantum Tunneling through Single/Double Potential Barriers</title>
+  <meta name="description" content="Interactive Virtual Physics Laboratory simulating quantum tunneling through single and double rectangular potential barriers using the time-independent Schrödinger equation." />
+
+  <!-- KaTeX for crisp mathematical equation rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="lab-header">
+    <div class="header-left">
+      <button
+        type="button"
+        id="sidebarToggle"
+        class="hamburger-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="true"
+        aria-controls="labSidebar"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <a href="#aim" class="brand-logo" data-nav="aim" aria-label="Virtual Quantum Lab Home">
+        <svg class="logo-mark" viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="10" fill="#1e3a8a" />
+          <!-- Potential barrier silhouette -->
+          <rect x="18" y="10" width="8" height="24" rx="1.5" fill="#f97316" opacity="0.9" />
+          <!-- Tunneling wave curve -->
+          <path
+            d="M5 24 Q9 14, 13 24 T18 22 C20 21, 24 23, 26 24 Q30 27, 34 24 T39 24"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <circle cx="34" cy="24" r="2.2" fill="#38bdf8" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Virtual Quantum Lab</span>
+          <span class="brand-subtitle">Virtual Physics Laboratory</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <span class="header-pill">BTech Physics Lab</span>
+      <button type="button" class="header-cta" data-nav="simulation">
+        Launch Simulation
+      </button>
+    </div>
+  </header>
+
+  <!-- Thin orange horizontal accent bar -->
+  <div class="header-accent-bar" aria-hidden="true"></div>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="breadcrumb-inner">
+      <span class="breadcrumb-item">Physical Sciences</span>
+      <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+      <span class="breadcrumb-item">Quantum Physics</span>
+      <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+      <span class="breadcrumb-item breadcrumb-current">Experiments</span>
+    </div>
+  </nav>
+
+  <!-- Main Workspace Shell -->
+  <div class="lab-shell" id="labShell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="lab-sidebar" id="labSidebar" aria-label="Experiment sections">
+      <div class="sidebar-title">Experiment Menu</div>
+      <ul class="sidebar-nav" role="menu">
+        <li role="none">
+          <button type="button" class="nav-item active" data-section="aim" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+            <span>Aim</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="theory" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Theory</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="pretest" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Pretest</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="procedure" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="5" cy="6" r="1.4" fill="currentColor" />
+              <circle cx="5" cy="12" r="1.4" fill="currentColor" />
+              <circle cx="5" cy="18" r="1.4" fill="currentColor" />
+            </svg>
+            <span>Procedure</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="simulation" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12c2.5-6 4.5-6 7 0s4.5 6 7 0 3.5-4 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <rect x="10.5" y="4" width="3" height="16" rx="1" fill="currentColor" opacity="0.3" />
+            </svg>
+            <span>Simulation</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="posttest" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span>Posttest</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="references" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 19V5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zm9-16h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3z" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span>References</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="nav-item" data-section="feedback" role="menuitem">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <span>Feedback</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="lab-main" id="labMain">
+      <div class="experiment-header">
+        <span class="experiment-tag">Quantum Mechanics Experiment</span>
+        <h1 class="experiment-title">
+          Simulation of Quantum Tunneling through Single/Double Potential Barriers
+        </h1>
+      </div>
+
+      <!-- 1. AIM SECTION -->
+      <section id="section-aim" class="lab-section active" aria-labelledby="heading-aim">
+        <h2 id="heading-aim" class="section-heading">Aim</h2>
+        <div class="aim-callout">
+          <p class="aim-statement">
+            “To simulate quantum tunneling through single and double potential barriers and investigate how the transmission probability depends on particle energy, barrier height, barrier width, and barrier separation.”
+          </p>
+        </div>
+
+        <h3 class="sub-heading">Learning Objectives</h3>
+        <div class="card-grid">
+          <article class="info-card">
+            <h4>Wave-Barrier Interaction</h4>
+            <p>Understand why a quantum particle has a finite probability of penetrating a potential barrier even when its total energy $E$ is less than the barrier height $V_0$.</p>
+          </article>
+          <article class="info-card">
+            <h4>Parameter Sensitivity</h4>
+            <p>Investigate how transmission probability $T$ varies with particle energy $E$, barrier height $V_0$, and barrier width $w$.</p>
+          </article>
+          <article class="info-card">
+            <h4>Probability Conservation</h4>
+            <p>Verify that incident flux splits strictly into reflected and transmitted components obeying $T + R = 1$.</p>
+          </article>
+          <article class="info-card">
+            <h4>Resonant Tunneling</h4>
+            <p>Explore double potential barriers and observe sharp resonant transmission peaks ($T \to 1$) governed by barrier separation $d$.</p>
+          </article>
+        </div>
+
+        <div class="inline-actions">
+          <button type="button" class="btn btn-primary" data-nav="theory">Read Theory</button>
+          <button type="button" class="btn btn-accent" data-nav="simulation">Open Simulation</button>
+        </div>
+      </section>
+
+      <!-- 2. THEORY SECTION -->
+      <section id="section-theory" class="lab-section" aria-labelledby="heading-theory">
+        <h2 id="heading-theory" class="section-heading">Theory</h2>
+
+        <article class="theory-block">
+          <h3>1. What is Quantum Tunneling?</h3>
+          <p>
+            <strong>Quantum tunneling</strong> is a fundamental quantum mechanical phenomenon in which a microscopic particle (such as an electron or proton) passes through a potential energy barrier even when its total energy $E$ is smaller than the barrier height $V_0$ ($E &lt; V_0$). Because quantum particles exhibit wave-like behavior, their associated wave function does not terminate abruptly at a finite barrier; instead, it decays exponentially inside the classically forbidden region and can emerge on the far side with a non-zero amplitude.
+          </p>
+        </article>
+
+        <article class="theory-block">
+          <h3>2. Classical Physics vs. Quantum Mechanics</h3>
+          <p>
+            In classical mechanics, a particle with total mechanical energy $E$ approaching a potential barrier of height $V_0$ has kinetic energy $K = E - V(x)$. If $E &lt; V_0$, kinetic energy inside the barrier would have to be negative, which is impossible classically. Thus, classical physics predicts total reflection ($R = 1, T = 0$) whenever $E &lt; V_0$, and total transmission ($T = 1, R = 0$) whenever $E &gt; V_0$.
+          </p>
+          <div class="table-wrap">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Classical Mechanics</th>
+                  <th>Quantum Mechanics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>When $E &lt; V_0$</td>
+                  <td>100% reflection ($T = 0, R = 1$)</td>
+                  <td>Non-zero tunneling ($0 &lt; T \le 1$)</td>
+                </tr>
+                <tr>
+                  <td>When $E &gt; V_0$</td>
+                  <td>100% transmission ($T = 1, R = 0$)</td>
+                  <td>Partial quantum reflection occurs ($T &lt; 1$ except at resonances)</td>
+                </tr>
+                <tr>
+                  <td>Inside Barrier</td>
+                  <td>Particle cannot enter ($K &lt; 0$ forbidden)</td>
+                  <td>Wave function decays exponentially ($\psi \sim e^{-\kappa x}$)</td>
+                </tr>
+                <tr>
+                  <td>Double Barrier</td>
+                  <td>Cannot cross either barrier if $E &lt; V_0$</td>
+                  <td>Constructive interference yields resonant tunneling ($T = 1$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="theory-block">
+          <h3>3. Wave Function, Probability Density, and the Schrödinger Equation</h3>
+          <p>
+            In quantum mechanics, the state of a particle of mass $m$ moving in one dimension under a time-independent potential $V(x)$ is described by a complex wave function $\Psi(x, t)$. According to Max Born’s statistical interpretation, the <strong>probability density</strong> of finding the particle near position $x$ at time $t$ is:
+          </p>
+          <div class="math-box">
+            $$P(x,t) = |\Psi(x,t)|^2 = \Psi^*(x,t)\Psi(x,t)$$
+          </div>
+          <p>
+            For stationary states of definite energy $E$, the wave function separates as $\Psi(x,t) = \psi(x)\,e^{-iEt/\hbar}$, where the spatial part $\psi(x)$ satisfies the <strong>time-independent Schrödinger equation (TISE)</strong>:
+          </p>
+          <div class="math-box">
+            $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} + V(x)\psi(x) = E\psi(x)$$
+          </div>
+          <p>
+            Here, $\hbar = h / (2\pi)$ is the reduced Planck constant. Physical validity requires that both $\psi(x)$ and its first derivative $\frac{d\psi}{dx}$ remain continuous everywhere for finite potentials.
+          </p>
+        </article>
+
+        <article class="theory-block">
+          <h3>4. Rectangular Potential Barrier &amp; Single-Barrier Tunneling</h3>
+          <p>
+            Consider a rectangular potential barrier of height $V_0$ and width $w$ extending from $x = 0$ to $x = w$:
+          </p>
+          <div class="math-box">
+            $$V(x) = \begin{cases} V_0, &amp; 0 \le x \le w \\ 0, &amp; x &lt; 0 \text{ or } x &gt; w \end{cases}$$
+          </div>
+          <p>
+            A particle with energy $E &gt; 0$ incident from the left ($x &lt; 0$) divides the space into three regions:
+          </p>
+          <ul class="theory-list">
+            <li>
+              <strong>Region I ($x &lt; 0$, $V=0$):</strong> Incident and reflected plane waves,
+              $\psi_{\text{I}}(x) = A e^{ikx} + B e^{-ikx}$, where $k = \frac{\sqrt{2mE}}{\hbar}$.
+            </li>
+            <li>
+              <strong>Region II ($0 \le x \le w$, $V=V_0$):</strong>
+              For $E &lt; V_0$, the solution is exponential: $\psi_{\text{II}}(x) = C e^{\kappa x} + D e^{-\kappa x}$, where $\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$.
+              For $E &gt; V_0$, it oscillates with wave number $k' = \frac{\sqrt{2m(E - V_0)}}{\hbar}$.
+            </li>
+            <li>
+              <strong>Region III ($x &gt; w$, $V=0$):</strong> Purely transmitted wave moving rightward,
+              $\psi_{\text{III}}(x) = F e^{ikx}$.
+            </li>
+          </ul>
+          <p>
+            Applying continuity of $\psi(x)$ and $\frac{d\psi}{dx}$ at $x = 0$ and $x = w$ yields the exact single-barrier transmission probability:
+          </p>
+          <div class="math-box">
+            $$T = \begin{cases}
+            \left[ 1 + \dfrac{V_0^2 \sinh^2(\kappa w)}{4E(V_0 - E)} \right]^{-1}, &amp; E &lt; V_0 \\[12pt]
+            \left[ 1 + \dfrac{m V_0 w^2}{2\hbar^2} \right]^{-1}, &amp; E = V_0 \\[12pt]
+            \left[ 1 + \dfrac{V_0^2 \sin^2(k' w)}{4E(E - V_0)} \right]^{-1}, &amp; E &gt; V_0
+            \end{cases}$$
+          </div>
+          <p>
+            In the thick or high barrier limit ($\kappa w \gg 1$), $\sinh(\kappa w) \approx \frac{1}{2}e^{\kappa w}$, showing the characteristic exponential decay with barrier width and $\sqrt{V_0 - E}$:
+          </p>
+          <div class="math-box">
+            $$T \approx \frac{16E(V_0 - E)}{V_0^2}\, e^{-2\kappa w}$$
+          </div>
+        </article>
+
+        <article class="theory-block">
+          <h3>5. Transmission, Reflection, and Probability Conservation</h3>
+          <p>
+            The <strong>transmission probability</strong> $T$ is the ratio of transmitted probability flux to incident probability flux, and the <strong>reflection probability</strong> $R$ is the ratio of reflected flux to incident flux:
+          </p>
+          <div class="math-box">
+            $$T = \frac{|F|^2}{|A|^2} \quad (\text{transmitted probability}), \qquad R = \frac{|B|^2}{|A|^2} \quad (\text{reflected probability})$$
+          </div>
+          <p>
+            Since probability flux is conserved and particles are neither created nor destroyed at the barrier, the sum of transmission and reflection probabilities must always equal unity:
+          </p>
+          <div class="math-box">
+            $$T + R = 1$$
+          </div>
+        </article>
+
+        <article class="theory-block">
+          <h3>6. Double Potential Barrier &amp; Quantum Resonance</h3>
+          <p>
+            In a <strong>double potential barrier</strong>, two identical barriers of height $V_0$ and width $w$ are separated by a central zero-potential quantum well of width $d$:
+          </p>
+          <div class="math-box">
+            $$V(x) = \begin{cases} V_0, &amp; x_1 \le x \le x_1 + w \;\text{ or }\; x_2 \le x \le x_2 + w \\ 0, &amp; \text{otherwise} \end{cases}, \quad \text{where } x_2 - (x_1 + w) = d$$
+          </div>
+          <p>
+            Although one might expect two barriers to simply multiply the small single-barrier transmission ($T_2 \sim T_1^2$), quantum wave interference inside the central well produces <strong>resonant tunneling</strong>. When the particle energy $E$ aligns with a quasi-bound energy level of the well—approximately when an integer number of half-wavelengths fits inside the well ($k d + \phi \approx n\pi$)—waves reflecting back and forth between the two barriers interfere constructively in the forward direction and destructively in the backward reflection direction.
+          </p>
+          <p>
+            At these resonant energies, the reflection amplitudes cancel out completely ($R \to 0$) and the transmission probability spikes sharply to <strong>$T = 1$ (100% transmission)</strong>, even though $E &lt; V_0$! This quantum analogue of a Fabry–Pérot optical resonator is the operating principle behind <em>resonant-tunneling diodes (RTDs)</em>, while single-barrier tunneling underlies <em>Scanning Tunneling Microscopes (STMs)</em> and <em>nuclear alpha decay</em>.
+          </p>
+        </article>
+      </section>
+
+      <!-- 3. PRETEST SECTION -->
+      <section id="section-pretest" class="lab-section" aria-labelledby="heading-pretest">
+        <h2 id="heading-pretest" class="section-heading">Pretest</h2>
+        <p class="section-intro">
+          Answer the following multiple-choice questions to check your conceptual readiness before running the simulation.
+        </p>
+        <div id="pretestContainer" class="quiz-container"></div>
+      </section>
+
+      <!-- 4. PROCEDURE SECTION -->
+      <section id="section-procedure" class="lab-section" aria-labelledby="heading-procedure">
+        <h2 id="heading-procedure" class="section-heading">Procedure</h2>
+        <p class="section-intro">
+          Follow the step-by-step experimental procedure below to systematically study single-barrier and double-barrier quantum tunneling.
+        </p>
+
+        <ol class="procedure-list">
+          <li class="procedure-step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h4>Open the simulation</h4>
+              <p>Navigate to the <strong>Simulation</strong> tab from the left sidebar menu (or click the button below).</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h4>Select single-barrier or double-barrier mode</h4>
+              <p>Use the mode toggle at the top of the simulation workspace to choose between <strong>Single Barrier</strong> and <strong>Double Barrier</strong>.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h4>Set the particle energy</h4>
+              <p>Adjust the <strong>Particle Energy ($E$)</strong> slider (in $\text{eV}$) to set the energy of the incoming electron relative to the barrier height.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h4>Adjust the barrier height and width</h4>
+              <p>Use the <strong>Barrier Height ($V_0$)</strong> and <strong>Barrier Width ($w$)</strong> sliders to define the potential profile.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">5</span>
+            <div class="step-body">
+              <h4>For double barriers, adjust the separation between the barriers</h4>
+              <p>In Double Barrier mode, vary the <strong>Barrier Separation ($d$)</strong> slider to change the width of the central quantum well between the two barriers.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">6</span>
+            <div class="step-body">
+              <h4>Run the simulation</h4>
+              <p>Click the <strong>Run</strong> button to animate the time-dependent phase evolution of the quantum wave function, or click <strong>Pause</strong> to inspect a stationary snapshot.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">7</span>
+            <div class="step-body">
+              <h4>Observe the incident, reflected, and transmitted waves</h4>
+              <p>Compare the blue incident wave, orange reflected wave, violet barrier/well wave, and green transmitted wave. Watch exponential decay inside barriers and amplitude buildup inside the double-barrier well near resonance.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">8</span>
+            <div class="step-body">
+              <h4>Record the transmission probability</h4>
+              <p>Note the calculated transmission probability $T$ and reflection probability $R$ (confirming $T + R = 1$), and click <strong>Record Reading</strong> to log your trial in the observation table.</p>
+            </div>
+          </li>
+          <li class="procedure-step">
+            <span class="step-num">9</span>
+            <div class="step-body">
+              <h4>Change the parameters and compare results</h4>
+              <p>Vary $E$, $V_0$, $w$, and $d$ (or click directly on peaks in the $T(E)$ spectrum graph) to compare single-barrier exponential attenuation against double-barrier resonant tunneling.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="inline-actions">
+          <button type="button" class="btn btn-accent" data-nav="simulation">Proceed to Simulation</button>
+        </div>
+      </section>
+
+      <!-- 5. SIMULATION SECTION -->
+      <section id="section-simulation" class="lab-section" aria-labelledby="heading-simulation">
+        <h2 id="heading-simulation" class="section-heading">Interactive Quantum Tunneling Simulation</h2>
+
+        <!-- Simulation Toolbar -->
+        <div class="sim-toolbar">
+          <div class="mode-switch" role="group" aria-label="Barrier configuration mode">
+            <button type="button" id="modeSingleBtn" class="mode-btn active" data-mode="single">Single Barrier</button>
+            <button type="button" id="modeDoubleBtn" class="mode-btn" data-mode="double">Double Barrier</button>
+          </div>
+
+          <div class="sim-status-group">
+            <span id="regimeBadge" class="regime-badge badge-tunneling">Tunneling Regime ($E &lt; V_0$)</span>
+          </div>
+
+          <div class="sim-action-buttons">
+            <button type="button" id="runBtn" class="btn btn-primary btn-sm">Run</button>
+            <button type="button" id="pauseBtn" class="btn btn-secondary btn-sm">Pause</button>
+            <button type="button" id="resetBtn" class="btn btn-outline btn-sm">Reset</button>
+            <button type="button" id="resonanceBtn" class="btn btn-accent btn-sm" hidden>Find Resonance</button>
+          </div>
+        </div>
+
+        <!-- Main Visualization + Controls Grid -->
+        <div class="sim-workspace">
+          <!-- Left/Top: Wave Function & Potential Canvas -->
+          <div class="sim-visual-col">
+            <div class="canvas-card">
+              <div class="canvas-header">
+                <h3>Wave Function $\Psi(x,t)$ &amp; Potential Barrier Profile $V(x)$</h3>
+                <div class="canvas-toggles">
+                  <label class="toggle-check">
+                    <input type="checkbox" id="showProbToggle" checked />
+                    <span>Show $|\psi(x)|^2$</span>
+                  </label>
+                  <label class="toggle-check">
+                    <input type="checkbox" id="showTotalToggle" />
+                    <span>Show Total $\text{Re}[\Psi]$</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="canvas-wrap">
+                <canvas id="waveCanvas" aria-label="Quantum tunneling wave function and potential barrier visualization"></canvas>
+              </div>
+
+              <div class="wave-legend" aria-label="Wave plot legend">
+                <span class="legend-item"><i class="swatch swatch-barrier"></i> Potential $V(x)$</span>
+                <span class="legend-item"><i class="swatch swatch-energy"></i> Particle Energy $E$</span>
+                <span class="legend-item"><i class="swatch swatch-inc"></i> Incident $\psi_{\text{inc}}$</span>
+                <span class="legend-item"><i class="swatch swatch-ref"></i> Reflected $\psi_{\text{ref}}$</span>
+                <span class="legend-item"><i class="swatch swatch-well"></i> Barrier / Well $\psi$</span>
+                <span class="legend-item"><i class="swatch swatch-trans"></i> Transmitted $\psi_{\text{trans}}$</span>
+              </div>
+            </div>
+
+            <!-- Transmission Spectrum T(E) Canvas -->
+            <div class="canvas-card spectrum-card">
+              <div class="canvas-header">
+                <h3>Transmission Spectrum $T(E)$ vs. Particle Energy $E$</h3>
+                <span class="spectrum-hint">Click anywhere on the curve to set $E$</span>
+              </div>
+              <div class="canvas-wrap spectrum-wrap">
+                <canvas id="spectrumCanvas" aria-label="Transmission probability versus particle energy plot"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Controls & Numerical Readout -->
+          <aside class="sim-controls-col" aria-label="Simulation parameters and results">
+            <div class="control-card">
+              <h3>Parameters (Electron, $m = m_e$)</h3>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="energySlider">Particle Energy ($E$)</label>
+                  <span class="control-val"><output id="energyVal">2.50</output> eV</span>
+                </div>
+                <input type="range" id="energySlider" min="0.20" max="10.00" step="0.02" value="2.50" />
+                <div class="range-bounds"><span>0.20 eV</span><span>10.00 eV</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="heightSlider">Barrier Height ($V_0$)</label>
+                  <span class="control-val"><output id="heightVal">4.00</output> eV</span>
+                </div>
+                <input type="range" id="heightSlider" min="0.50" max="10.00" step="0.05" value="4.00" />
+                <div class="range-bounds"><span>0.50 eV</span><span>10.00 eV</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="widthSlider">Barrier Width ($w$)</label>
+                  <span class="control-val"><output id="widthVal">0.34</output> nm</span>
+                </div>
+                <input type="range" id="widthSlider" min="0.10" max="1.50" step="0.02" value="0.34" />
+                <div class="range-bounds"><span>0.10 nm</span><span>1.50 nm</span></div>
+              </div>
+
+              <div class="control-group" id="separationGroup">
+                <div class="control-label-row">
+                  <label for="separationSlider">Barrier Separation ($d$)</label>
+                  <span class="control-val"><output id="separationVal">0.78</output> nm</span>
+                </div>
+                <input type="range" id="separationSlider" min="0.20" max="2.00" step="0.01" value="0.78" disabled />
+                <div class="range-bounds">
+                  <span>0.20 nm</span>
+                  <span id="separationNote" class="sep-note">Active in Double Barrier mode</span>
+                  <span>2.00 nm</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="speedSlider">Animation Speed</label>
+                  <span class="control-val"><output id="speedVal">1.00</output>&times;</span>
+                </div>
+                <input type="range" id="speedSlider" min="0.25" max="2.00" step="0.25" value="1.00" />
+              </div>
+            </div>
+
+            <!-- Numerical Results Card -->
+            <div class="results-card">
+              <div class="results-header">
+                <h3>Quantum Probabilities</h3>
+                <button type="button" id="recordBtn" class="btn btn-primary btn-xs">Record Reading</button>
+              </div>
+
+              <div class="prob-metric">
+                <div class="prob-top">
+                  <span class="prob-label">Transmission Probability ($T$)</span>
+                  <span class="prob-number trans-color" id="transDisplay">0.0000 (0.00%)</span>
+                </div>
+                <div class="prob-bar-track">
+                  <div id="transBar" class="prob-bar-fill trans-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="prob-metric">
+                <div class="prob-top">
+                  <span class="prob-label">Reflection Probability ($R$)</span>
+                  <span class="prob-number ref-color" id="refDisplay">1.0000 (100.00%)</span>
+                </div>
+                <div class="prob-bar-track">
+                  <div id="refBar" class="prob-bar-fill ref-fill" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div class="conservation-row">
+                <span>Conservation Check ($T + R$):</span>
+                <strong id="sumDisplay">1.000000</strong>
+              </div>
+
+              <div class="physics-mini-grid">
+                <div class="mini-stat">
+                  <span>Wave number $k$</span>
+                  <strong id="kDisplay">—</strong>
+                </div>
+                <div class="mini-stat">
+                  <span id="kappaLabel">Decay $\kappa$</span>
+                  <strong id="kappaDisplay">—</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Wavelength $\lambda$</span>
+                  <strong id="lambdaDisplay">—</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Energy Ratio $E/V_0$</span>
+                  <strong id="ratioDisplay">—</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Observation Table -->
+        <div class="observation-card">
+          <div class="observation-header">
+            <h3>Recorded Observations</h3>
+            <div class="obs-actions">
+              <button type="button" id="exportCsvBtn" class="btn btn-outline btn-xs">Export CSV</button>
+              <button type="button" id="clearObsBtn" class="btn btn-secondary btn-xs">Clear Table</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="lab-table" id="observationTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Mode</th>
+                  <th>$E$ (eV)</th>
+                  <th>$V_0$ (eV)</th>
+                  <th>$w$ (nm)</th>
+                  <th>$d$ (nm)</th>
+                  <th>$T$</th>
+                  <th>$R$</th>
+                  <th>$T + R$</th>
+                </tr>
+              </thead>
+              <tbody id="observationBody">
+                <tr class="empty-row">
+                  <td colspan="9">No readings recorded yet. Adjust parameters and click <strong>Record Reading</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. POSTTEST SECTION -->
+      <section id="section-posttest" class="lab-section" aria-labelledby="heading-posttest">
+        <h2 id="heading-posttest" class="section-heading">Posttest</h2>
+        <p class="section-intro">
+          Test your understanding of quantum tunneling and double-barrier resonance after completing the experiment.
+        </p>
+        <div id="posttestContainer" class="quiz-container"></div>
+      </section>
+
+      <!-- 7. REFERENCES SECTION -->
+      <section id="section-references" class="lab-section" aria-labelledby="heading-references">
+        <h2 id="heading-references" class="section-heading">References</h2>
+        <p class="section-intro">
+          Explore the following verified educational materials, fundamental physical constant databases, and university-level textbooks for deeper study.
+        </p>
+
+        <ul class="reference-list">
+          <li class="reference-item">
+            <span class="ref-badge">NIST</span>
+            <div>
+              <h4>NIST Physical Measurement Laboratory — CODATA Fundamental Physical Constants</h4>
+              <p>Authoritative reference values for the Planck constant ($h$, $\hbar$), electron mass ($m_e$), and electron-volt ($\text{eV}$) energy conversion used in the simulation.</p>
+              <a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">https://physics.nist.gov/cuu/Constants/</a>
+            </div>
+          </li>
+          <li class="reference-item">
+            <span class="ref-badge">OER</span>
+            <div>
+              <h4>OpenStax University Physics Volume 3 — Section 7.6: The Quantum Tunneling of Particles through Potential Barriers</h4>
+              <p>Open-access undergraduate physics textbook chapter deriving rectangular barrier transmission and covering applications such as scanning tunneling microscopy and alpha decay.</p>
+              <a href="https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers" target="_blank" rel="noopener noreferrer">https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers</a>
+            </div>
+          </li>
+          <li class="reference-item">
+            <span class="ref-badge">MIT OCW</span>
+            <div>
+              <h4>MIT OpenCourseWare 8.04 — Quantum Physics I</h4>
+              <p>University-level lecture notes and scattering theory materials covering the time-independent Schrödinger equation, boundary matching, potential barriers, and resonant transmission.</p>
+              <a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i/" target="_blank" rel="noopener noreferrer">https://ocw.mit.edu/courses/8-04-quantum-physics-i/</a>
+            </div>
+          </li>
+          <li class="reference-item">
+            <span class="ref-badge">Textbook</span>
+            <div>
+              <h4>David J. Griffiths &amp; Darrell F. Schroeter — <em>Introduction to Quantum Mechanics</em> (3rd ed., Cambridge University Press)</h4>
+              <p>Standard undergraduate textbook covering one-dimensional scattering states, reflection and transmission coefficients, and barrier tunneling.</p>
+            </div>
+          </li>
+          <li class="reference-item">
+            <span class="ref-badge">Textbook</span>
+            <div>
+              <h4>Barton Zwiebach — <em>Mastering Quantum Mechanics</em> (MIT Press)</h4>
+              <p>Comprehensive university textbook aligned with MIT 8.04, detailing transfer matrices, scattering resonances, and wave packet tunneling.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8. FEEDBACK SECTION -->
+      <section id="section-feedback" class="lab-section" aria-labelledby="heading-feedback">
+        <h2 id="heading-feedback" class="section-heading">Feedback</h2>
+        <p class="section-intro">
+          Share your experience with the Virtual Quantum Lab experiment. Your feedback helps improve clarity and usability.
+        </p>
+
+        <form id="feedbackForm" class="feedback-form" novalidate>
+          <div class="form-field">
+            <label for="studentName">Student Name <span class="req">*</span></label>
+            <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" maxlength="80" required />
+            <span class="field-error" id="nameError" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label>Experiment Rating <span class="req">*</span></label>
+            <div class="rating-group" id="ratingGroup" role="radiogroup" aria-label="Experiment rating from 1 to 5">
+              <label class="rating-pill"><input type="radio" name="rating" value="1" /> <span>1 &starf; Poor</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="2" /> <span>2 &starf; Fair</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="3" /> <span>3 &starf; Good</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="4" /> <span>4 &starf; Very Good</span></label>
+              <label class="rating-pill"><input type="radio" name="rating" value="5" /> <span>5 &starf; Excellent</span></label>
+            </div>
+            <span class="field-error" id="ratingError" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="feedbackComments">Comments or Suggestions <span class="req">*</span></label>
+            <textarea id="feedbackComments" name="feedbackComments" rows="4" placeholder="Write your observations, suggestions, or any issues encountered..." maxlength="600" required></textarea>
+            <span class="field-error" id="commentsError" role="alert"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+            <button type="reset" class="btn btn-outline" id="resetFeedbackBtn">Clear</button>
+          </div>
+        </form>
+
+        <div id="feedbackSuccess" class="feedback-confirmation" hidden aria-live="polite">
+          <h3>Thank you for your feedback!</h3>
+          <p id="feedbackSummary"></p>
+          <button type="button" id="submitAnotherBtn" class="btn btn-outline btn-sm">Submit Another Response</button>
+        </div>
+      </section>
+
+      <!-- Bottom Section Pagination -->
+      <footer class="section-pager">
+        <button type="button" id="prevSectionBtn" class="btn btn-outline btn-sm">&larr; Previous</button>
+        <span id="sectionIndicator" class="pager-indicator">Section 1 of 8</span>
+        <button type="button" id="nextSectionBtn" class="btn btn-primary btn-sm">Next &rarr;</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
